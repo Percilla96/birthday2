@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial;
+  background:linear-gradient(to right,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  margin-top:60px;
+  color:white;
+}
+
+/* Typing animation */
+#typing{
+  font-size:40px;
+  font-weight:bold;
+  border-right:3px solid white;
+  white-space:nowrap;
+  overflow:hidden;
+  width:0;
+  animation:typing 4s steps(30,end) forwards, blink .7s infinite;
+}
+
+@keyframes typing{
+  from{width:0}
+  to{width:100%}
+}
+
+@keyframes blink{
+  50%{border-color:transparent}
+}
+
+/* Cake bounce */
+.cake{
+  font-size:90px;
+  animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+}
+
+/* Glow */
+h1{
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px white;}
+  to{text-shadow:0 0 25px yellow;}
+}
+
+img{
+  width:230px;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+/* Balloons */
+.balloon{
+  position:absolute;
+  bottom:-150px;
+  font-size:40px;
+  animation:float 8s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-120vh);}
+}
+
+/* Hearts rain */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:24px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+
+/* Popup */
+.popup{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  color:#ff4d6d;
+  padding:25px;
+  border-radius:15px;
+  font-size:22px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<div id="typing">Happy Birthday Babe❤️</div>
+
+<p style="font-size:24px;">
+From stranger to my fav person..Thankyou babe for being there for me.. ✨
+</p>
+
+<div class="cake">🎂</div>
+
+<img src="https://i.imgur.com/4AiXzf8.jpeg">
+
+<br><br>
+
+<audio controls autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<br><br>
+
+<button onclick="showMessage()">Click for a Surprise 💌</button>
+
+<div class="popup" id="loveMsg">
+No matter what happens, you will always be special to me❤️✨
+</div>
+
+<!-- Balloons -->
+<div class="balloon" style="left:10%">🎈</div>
+<div class="balloon" style="left:30%;animation-delay:2s;">🎈</div>
+<div class="balloon" style="left:50%;animation-delay:4s;">🎈</div>
+<div class="balloon" style="left:70%;animation-delay:1s;">🎈</div>
+<div class="balloon" style="left:90%;animation-delay:3s;">🎈</div>
+
+<script>
+function showMessage(){
+  document.getElementById("loveMsg").style.display="block";
+}
+
+/* Heart rain generator */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},8000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
